@@ -24,7 +24,7 @@ import type { RecommendedSpbu } from "@/types/database";
 
 const CARD_PHOTOS = [
   "/images/spbu-hero.jpg",
-  "/images/fuel-car.jpg",
+  "/images/spbu-petugas.jpg",
   "/images/spbu-antrean.jpg",
 ];
 

@@ -68,7 +68,7 @@ export default async function HomePage() {
       ron: "Pertamina • CN 48 / Biosolar",
       badgeClass: "bg-[#ED1C24]",
       countColor: "text-red-400",
-      image: "/images/fuel-car.jpg",
+      image: "/images/spbu-hero.jpg",
       desc: "Bahan bakar diesel Pertamina yang tangguh untuk kendaraan niaga, transportasi logistik, dan mesin diesel.",
       availableCount: stats.fuelAvailableCounts.solar ?? 0,
     },
@@ -149,9 +149,9 @@ export default async function HomePage() {
                 <div className="overflow-hidden rounded-3xl border border-white/15 bg-slate-900/80 shadow-2xl backdrop-blur-xl">
                   <div className="relative h-48">
                     <img
-                      src="/images/fuel-car.jpg"
+                      src="/images/spbu-petugas.jpg"
                       alt={featuredSpbu?.name ?? "SPBU Pertamina BBMGO"}
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-cover object-center"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/35 to-transparent" />
 
@@ -523,9 +523,9 @@ export default async function HomePage() {
               <div className="grid grid-cols-2 gap-4 lg:col-span-6">
                 <div className="group relative h-72 overflow-hidden rounded-3xl shadow-lg sm:h-80">
                   <img
-                    src="/images/spbu-petugas.jpg"
-                    alt="Petugas SPBU Melayani Pengisian BBM"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    src="/images/spbu-dispenser.jpg"
+                    alt="Dispenser BBM Pertalite Pertamax Solar"
+                    className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0B132B]/85 via-transparent to-transparent" />
                   <div className="absolute bottom-4 left-4 right-4 text-white">
@@ -539,9 +539,9 @@ export default async function HomePage() {
                 </div>
                 <div className="group relative mt-6 h-72 overflow-hidden rounded-3xl shadow-lg sm:h-80">
                   <img
-                    src="/images/spbu-dispenser.jpg"
-                    alt="Area Pompa Dispenser SPBU"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    src="/images/spbu-map-nav.jpg"
+                    alt="Navigasi Peta Menuju SPBU Indonesia"
+                    className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0B132B]/85 via-transparent to-transparent" />
                   <div className="absolute bottom-4 left-4 right-4 text-white">
