@@ -192,28 +192,28 @@ export function PetugasDashboardClient({
   return (
     <div className="space-y-6">
       {/* Header */}
-      <Card>
-        <CardContent className="flex flex-col justify-between gap-4 p-6 sm:flex-row sm:items-center">
+      <div className="topo-overlay relative overflow-hidden rounded-3xl bg-[#0B132B] p-6 text-white shadow-soft sm:p-8">
+        <div className="relative z-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-[#00A859]">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-[#00A651]/20 px-3 py-1 text-xs font-bold text-emerald-300">
               <ShieldCheck className="h-3.5 w-3.5" />
               Petugas Operasional SPBU
             </div>
-            <h1 className="mt-2 text-2xl font-extrabold text-[#142B45]">
+            <h1 className="mt-2.5 font-display text-2xl font-extrabold text-white sm:text-3xl">
               Halo, {user.name}
             </h1>
-            <p className="mt-1 text-sm text-slate-600">
+            <p className="mt-1 text-sm text-slate-300">
               Perbarui kondisi antrean dan ketersediaan BBM pada SPBU yang ditugaskan kepada Anda.
             </p>
           </div>
           <Link href="/petugas/riwayat">
-            <Button variant="outline">
-              <History className="h-4 w-4 text-[#00529C]" />
+            <Button variant="outline" className="border-white/20 bg-white/10 text-white hover:bg-white/20">
+              <History className="h-4 w-4 text-sky-300" />
               Riwayat Pembaruan
             </Button>
           </Link>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
 
       {/* Summary Cards */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">

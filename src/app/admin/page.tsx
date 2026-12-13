@@ -85,8 +85,8 @@ export default async function AdminDashboardPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#142B45]">Dashboard Admin</h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <h1 className="font-display text-2xl font-extrabold text-[#0B132B]">Dashboard Admin</h1>
+          <p className="mt-1 text-sm text-slate-500">
             Pemantauan menyeluruh SPBU, petugas operasional, antrean, dan ketersediaan BBM.
           </p>
         </div>

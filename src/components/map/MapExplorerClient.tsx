@@ -16,8 +16,6 @@ import { haversineKm } from "@/lib/geo";
 import { useSpbuRealtime } from "@/hooks/useSpbuRealtime";
 import { formatDateTimeID } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Input, Select } from "@/components/ui/input";
 import {
   FreshnessBadge,
   FuelBadge,
@@ -31,7 +29,7 @@ const SpbuMapDynamic = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex h-[540px] w-full items-center justify-center rounded-2xl border border-slate-200 bg-slate-100 text-sm text-slate-500">
+      <div className="flex h-[560px] w-full items-center justify-center rounded-2xl border border-slate-200 bg-slate-100 text-sm text-slate-500">
         Memuat peta SPBU...
       </div>
     ),
@@ -127,28 +125,55 @@ export function MapExplorerClient({
   }
 
   return (
-    <div className="space-y-6">
-      {/* Filter Bar */}
-      <Card>
-        <CardContent className="p-4 sm:p-5">
-          <div className="grid gap-3 md:grid-cols-12">
-            <div className="relative md:col-span-4">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-              <Input
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Cari nama SPBU, kode, atau alamat..."
-                className="pl-9"
-              />
+    <div>
+      {/* Dark Header Banner */}
+      <div className="topo-overlay border-b border-white/10 bg-[#0B132B] py-10 text-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+            <div>
+              <span className="text-xs font-extrabold uppercase tracking-wider text-sky-400">
+                Eksplorasi Geospasial
+              </span>
+              <h1 className="mt-1 font-display text-3xl font-extrabold sm:text-4xl">
+                Peta Lokasi SPBU
+              </h1>
+              <p className="mt-1 text-sm text-slate-300">
+                Jelajahi lokasi SPBU nyata dari database, pantau kondisi antrean, dan cek
+                ketersediaan BBM Pertamina.
+              </p>
             </div>
+            <button
+              type="button"
+              onClick={handleLocateMe}
+              disabled={locating}
+              className="inline-flex items-center gap-2 self-start rounded-xl bg-[#0054A6] px-4 py-2.5 text-xs font-bold text-white shadow-glow-blue transition-all hover:bg-blue-600 disabled:opacity-50 sm:text-sm"
+            >
+              <Crosshair className="h-4 w-4" />
+              <span>{locating ? "Mencari lokasi..." : "Gunakan Lokasi Saya"}</span>
+            </button>
+          </div>
 
-            <div className="md:col-span-2">
-              <Select
+          {/* Dark Filter Card */}
+          <div className="mt-6 space-y-3 rounded-2xl border border-white/10 bg-[#131E3A]/90 p-4">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-6">
+              <div className="relative lg:col-span-2">
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <input
+                  type="text"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Cari nama SPBU, kode, atau alamat..."
+                  className="w-full rounded-xl border border-white/15 bg-[#0B132B] py-2.5 pl-10 pr-3.5 text-sm text-white placeholder-slate-400 outline-none focus:border-sky-400"
+                />
+              </div>
+
+              <select
                 value={province}
                 onChange={(e) => {
                   setProvince(e.target.value);
                   setCity("all");
                 }}
+                className="rounded-xl border border-white/15 bg-[#0B132B] px-3.5 py-2.5 text-sm text-white outline-none focus:border-sky-400"
               >
                 <option value="all">Semua Provinsi</option>
                 {provinces.map((p) => (
@@ -156,156 +181,142 @@ export function MapExplorerClient({
                     {p}
                   </option>
                 ))}
-              </Select>
-            </div>
+              </select>
 
-            <div className="md:col-span-2">
-              <Select value={city} onChange={(e) => setCity(e.target.value)}>
+              <select
+                value={city}
+                onChange={(e) => setCity(e.target.value)}
+                className="rounded-xl border border-white/15 bg-[#0B132B] px-3.5 py-2.5 text-sm text-white outline-none focus:border-sky-400"
+              >
                 <option value="all">Semua Kota/Kab</option>
                 {cities.map((c) => (
                   <option key={c} value={c}>
                     {c}
                   </option>
                 ))}
-              </Select>
-            </div>
+              </select>
 
-            <div className="md:col-span-2">
-              <Select
+              <select
                 value={queueFilter}
                 onChange={(e) => setQueueFilter(e.target.value)}
+                className="rounded-xl border border-white/15 bg-[#0B132B] px-3.5 py-2.5 text-sm text-white outline-none focus:border-sky-400"
               >
                 <option value="all">Semua Antrean</option>
                 <option value="sepi">Antrean Sepi</option>
                 <option value="sedang">Antrean Sedang</option>
                 <option value="padat">Antrean Padat</option>
                 <option value="belum_diketahui">Belum Diketahui</option>
-              </Select>
-            </div>
+              </select>
 
-            <div className="md:col-span-2">
-              <Select
+              <select
                 value={fuelFilter}
                 onChange={(e) => setFuelFilter(e.target.value)}
+                className="rounded-xl border border-white/15 bg-[#0B132B] px-3.5 py-2.5 text-sm text-white outline-none focus:border-sky-400"
               >
                 <option value="all">Semua BBM</option>
                 <option value="pertalite">Pertalite Tersedia</option>
                 <option value="pertamax">Pertamax Tersedia</option>
                 <option value="solar">Solar Tersedia</option>
-              </Select>
+              </select>
             </div>
-          </div>
 
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3">
-            <div className="flex flex-wrap items-center gap-4">
-              <label className="flex cursor-pointer items-center gap-2 text-xs font-semibold text-[#142B45]">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs">
+              <label className="inline-flex cursor-pointer items-center gap-2 font-medium text-slate-200">
                 <input
                   type="checkbox"
                   checked={verifiedOnly}
                   onChange={(e) => setVerifiedOnly(e.target.checked)}
-                  className="h-4 w-4 rounded border-slate-300 text-[#00529C] focus:ring-[#00529C]"
+                  className="h-4 w-4 rounded accent-[#0054A6]"
                 />
-                Hanya SPBU Pertamina Terverifikasi
+                <span>Hanya SPBU Pertamina Terverifikasi</span>
               </label>
-              <span className="flex items-center gap-1.5 text-xs text-slate-500">
+              <span className="flex items-center gap-1.5 font-bold text-sky-300">
                 <Filter className="h-3.5 w-3.5" />
-                Menampilkan <strong className="text-[#142B45]">{filtered.length}</strong> dari{" "}
-                {initialSpbus.length} SPBU
+                Menampilkan {filtered.length} dari {initialSpbus.length} SPBU
               </span>
             </div>
-
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              onClick={handleLocateMe}
-              disabled={locating}
-            >
-              <Crosshair className="h-4 w-4 text-[#00529C]" />
-              {locating ? "Mencari lokasi..." : "Lokasi Saya"}
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Map + List */}
-      <div className="grid gap-6 lg:grid-cols-12">
-        <div className="lg:col-span-7 xl:col-span-8">
-          <SpbuMapDynamic
-            spbus={filtered}
-            selectedId={selectedId}
-            userLocation={userLoc}
-            heightClass="h-[560px]"
-            onSelectSpbu={(s) => setSelectedId(s.id)}
-          />
-          <div className="mt-3 flex flex-wrap items-center gap-4 text-xs text-slate-600">
-            <span className="flex items-center gap-1.5">
-              <span className="h-3 w-3 rounded-full bg-[#00A859]" /> Sepi
-            </span>
-            <span className="flex items-center gap-1.5">
-              <span className="h-3 w-3 rounded-full bg-amber-500" /> Sedang
-            </span>
-            <span className="flex items-center gap-1.5">
-              <span className="h-3 w-3 rounded-full bg-[#E31E24]" /> Padat
-            </span>
-            <span className="flex items-center gap-1.5">
-              <span className="h-3 w-3 rounded-full bg-slate-500" /> Belum diketahui / Kedaluwarsa
-            </span>
           </div>
         </div>
+      </div>
 
-        <div className="lg:col-span-5 xl:col-span-4">
-          <div className="max-h-[590px] space-y-3 overflow-y-auto pr-1">
-            {filtered.length === 0 ? (
-              <Card>
-                <CardContent className="p-8 text-center">
+      {/* Map + List Split View */}
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div className="rounded-3xl border border-slate-200/80 bg-white p-3 shadow-soft lg:col-span-7 xl:col-span-8">
+            <SpbuMapDynamic
+              spbus={filtered}
+              selectedId={selectedId}
+              userLocation={userLoc}
+              heightClass="h-[460px] lg:h-[580px]"
+              onSelectSpbu={(s) => setSelectedId(s.id)}
+            />
+            <div className="flex flex-wrap items-center justify-between gap-2 px-3 pb-1 pt-3 text-xs font-semibold text-slate-600">
+              <div className="flex flex-wrap items-center gap-4">
+                <span className="flex items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#00A651]" /> Sepi
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-full bg-amber-400" /> Sedang
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#ED1C24]" /> Padat
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-full bg-slate-400" /> Belum diketahui /
+                  Kedaluwarsa
+                </span>
+              </div>
+              <span className="text-slate-400">Klik kartu di kanan untuk fokus lokasi</span>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5 xl:col-span-4">
+            <div className="custom-scroll max-h-[630px] space-y-3.5 overflow-y-auto pr-1">
+              {filtered.length === 0 ? (
+                <div className="rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-soft">
                   <MapPin className="mx-auto h-10 w-10 text-slate-300" />
-                  <p className="mt-3 text-sm font-semibold text-[#142B45]">
+                  <p className="mt-3 text-sm font-bold text-[#0B132B]">
                     Tidak ada SPBU yang cocok dengan filter
                   </p>
                   <p className="mt-1 text-xs text-slate-500">
                     Coba ubah kata kunci pencarian atau reset filter BBM/antrean.
                   </p>
-                </CardContent>
-              </Card>
-            ) : (
-              filtered.map((s) => (
-                <Card
-                  key={s.id}
-                  onClick={() => setSelectedId(s.id)}
-                  className={`cursor-pointer transition-all hover:border-[#00529C]/40 ${
-                    selectedId === s.id
-                      ? "border-[#00529C] ring-2 ring-[#00529C]/20"
-                      : ""
-                  }`}
-                >
-                  <CardContent className="p-4">
+                </div>
+              ) : (
+                filtered.map((s) => (
+                  <div
+                    key={s.id}
+                    onClick={() => setSelectedId(s.id)}
+                    className={`cursor-pointer rounded-2xl border bg-white p-4 shadow-sm transition-all hover:border-[#0054A6] hover:shadow-md ${
+                      selectedId === s.id
+                        ? "border-[#0054A6] ring-2 ring-[#0054A6]/20"
+                        : "border-slate-200/90"
+                    }`}
+                  >
                     <div className="flex items-start justify-between gap-2">
                       <div>
                         <OperatorBadge verified={s.operator_verified} />
-                        <h3 className="mt-1.5 text-sm font-bold text-[#142B45]">
+                        <h3 className="mt-1.5 font-display text-base font-bold text-[#0B132B]">
                           {s.name}
                         </h3>
                         <p className="text-xs text-slate-500">
                           {s.code} &bull; {s.city}
                         </p>
                       </div>
-                      <div className="flex flex-col items-end gap-1">
+                      <div className="flex shrink-0 flex-col items-end gap-1">
                         <QueueBadge status={s.queue_status} />
                         <FreshnessBadge updatedAt={s.queue_updated_at} />
                       </div>
                     </div>
 
-                    <p className="mt-2 line-clamp-2 text-xs text-slate-600">
-                      {s.address}
-                    </p>
+                    <p className="mt-2 line-clamp-2 text-xs text-slate-600">{s.address}</p>
                     <p className="mt-1 text-[11px] text-slate-500">
                       Update: {formatDateTimeID(s.queue_updated_at)}
                       {s.queue_updated_by_name ? ` • Petugas: ${s.queue_updated_by_name}` : ""}
                     </p>
 
                     {typeof s.distance_km === "number" && (
-                      <p className="mt-1.5 text-xs font-semibold text-[#00529C]">
+                      <p className="mt-1.5 text-xs font-bold text-[#0054A6]">
                         Jarak: {s.distance_km.toFixed(2)} km dari Anda
                       </p>
                     )}
@@ -319,7 +330,7 @@ export function MapExplorerClient({
                       ))}
                     </div>
 
-                    <div className="mt-3 flex items-center gap-2 border-t border-slate-100 pt-3">
+                    <div className="mt-3.5 flex items-center gap-2 border-t border-slate-100 pt-3">
                       <Link href={`/spbu/${s.id}`} className="flex-1">
                         <Button size="sm" variant="default" className="w-full">
                           Detail SPBU
@@ -337,10 +348,10 @@ export function MapExplorerClient({
                         </Button>
                       </a>
                     </div>
-                  </CardContent>
-                </Card>
-              ))
-            )}
+                  </div>
+                ))
+              )}
+            </div>
           </div>
         </div>
       </div>

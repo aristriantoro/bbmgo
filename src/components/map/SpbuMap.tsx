@@ -67,6 +67,9 @@ export function SpbuMap({
       layerGroupRef.current = L.layerGroup().addTo(map);
       userLayerRef.current = L.layerGroup().addTo(map);
       mapRef.current = map;
+      setTimeout(() => {
+        map.invalidateSize();
+      }, 150);
     }
 
     init();

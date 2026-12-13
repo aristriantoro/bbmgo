@@ -13,17 +13,9 @@ export default async function PetaSpbuPage() {
   ]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F5F7FA]">
+    <div className="flex min-h-screen flex-col bg-slate-100">
       <Navbar user={user} />
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
-        <div className="mb-6">
-          <h1 className="text-2xl font-extrabold text-[#142B45] sm:text-3xl">
-            Peta Lokasi SPBU
-          </h1>
-          <p className="mt-1 text-sm text-slate-600">
-            Jelajahi lokasi SPBU nyata dari database, pantau kondisi antrean, dan cek ketersediaan BBM Pertamina.
-          </p>
-        </div>
+      <main className="flex-1">
         <MapExplorerClient initialSpbus={spbus} />
       </main>
       <Footer />

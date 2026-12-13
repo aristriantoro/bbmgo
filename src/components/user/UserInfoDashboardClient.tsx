@@ -100,16 +100,16 @@ export function UserInfoDashboardClient({
   return (
     <div className="space-y-6">
       {/* Greeting */}
-      <Card>
-        <CardContent className="flex flex-col justify-between gap-4 p-6 sm:flex-row sm:items-center">
+      <div className="topo-overlay relative overflow-hidden rounded-3xl bg-[#0B132B] p-6 text-white shadow-soft sm:p-8">
+        <div className="relative z-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#00529C]">
+            <p className="text-xs font-bold uppercase tracking-wider text-sky-300">
               Portal Informasi SPBU Bandar Lampung
             </p>
-            <h1 className="mt-1 text-2xl font-extrabold text-[#142B45]">
+            <h1 className="mt-1.5 font-display text-2xl font-extrabold text-white sm:text-3xl">
               Halo, {user.name}
             </h1>
-            <p className="mt-1 text-sm text-slate-600">
+            <p className="mt-1 text-sm text-slate-300">
               Pantau kondisi antrean dan ketersediaan BBM terkini yang diperbarui langsung oleh
               petugas SPBU.
             </p>
@@ -122,14 +122,14 @@ export function UserInfoDashboardClient({
               </Button>
             </Link>
             <Link href="/rekomendasi">
-              <Button variant="outline">
-                <Navigation className="h-4 w-4 text-[#00A859]" />
+              <Button variant="green">
+                <Navigation className="h-4 w-4" />
                 Rekomendasi SPBU
               </Button>
             </Link>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
 
       {/* Summary Stats */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

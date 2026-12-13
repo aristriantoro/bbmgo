@@ -22,7 +22,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id">
-      <body className="min-h-screen bg-[#F5F7FA] font-sans text-[#142B45] antialiased selection:bg-[#00529C]/15 selection:text-[#00529C]">
+      <body className="min-h-screen bg-slate-100 font-sans text-[#0B132B] antialiased selection:bg-[#0054A6] selection:text-white">
         {children}
         <Toaster position="top-right" richColors closeButton />
       </body>

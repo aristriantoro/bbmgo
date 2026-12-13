@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -6,11 +6,11 @@
 
 @layer base {
   :root {
-    --background: 210 33% 98%;
-    --foreground: 212 55% 17%;
+    --background: 210 40% 96%;
+    --foreground: 225 59% 11%;
     --border: 214 25% 89%;
     --input: 214 25% 89%;
-    --ring: 209 100% 31%;
+    --ring: 210 100% 33%;
   }
 
   html {
@@ -18,15 +18,37 @@
   }
 
   body {
-    background-color: #F5F7FA;
-    color: #142B45;
+    background-color: #F1F5F9;
+    color: #0B132B;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 }
 
 /* Pertamina tri-color subtle accent bar */
 .pertamina-stripe {
-  background: linear-gradient(90deg, #E31E24 0%, #E31E24 33.3%, #00529C 33.3%, #00529C 66.6%, #00A859 66.6%, #00A859 100%);
+  background: linear-gradient(90deg, #ED1C24 0%, #ED1C24 33.3%, #0054A6 33.3%, #0054A6 66.6%, #00A651 66.6%, #00A651 100%);
+}
+
+/* Topographic Pattern for Dark Navy Surfaces */
+.topo-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 30 Q 30 10, 60 30 T 120 30 M0 60 Q 30 40, 60 60 T 120 60 M0 90 Q 30 70, 60 90 T 120 90' fill='none' stroke='%23ffffff' stroke-opacity='0.06' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+
+/* Custom Scrollbar */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 999px;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
 }
 
 /* Leaflet map container tweaks */
@@ -36,6 +58,6 @@
 }
 
 .leaflet-popup-content-wrapper {
-  border-radius: 14px;
-  box-shadow: 0 10px 30px -5px rgba(20, 43, 69, 0.16);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px -5px rgba(11, 19, 43, 0.18);
 }
