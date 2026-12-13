@@ -158,7 +158,9 @@ export function DashboardShell({
   return (
     <div className="flex min-h-screen bg-slate-100">
       {/* Desktop Sidebar */}
-      <aside className="hidden w-64 shrink-0 lg:block">{SidebarContent}</aside>
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 lg:block">
+        {SidebarContent}
+      </aside>
 
       {/* Mobile Drawer */}
       {mobileOpen && (
@@ -167,7 +169,7 @@ export function DashboardShell({
             className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative z-10 w-64 max-w-[80vw]">{SidebarContent}</aside>
+          <aside className="relative z-10 h-screen w-64 max-w-[80vw]">{SidebarContent}</aside>
         </div>
       )}
 
