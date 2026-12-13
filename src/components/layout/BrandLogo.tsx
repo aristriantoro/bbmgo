@@ -1,5 +1,5 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Fuel } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface BrandLogoProps {
@@ -17,16 +17,14 @@ export function BrandLogo({
 }: BrandLogoProps) {
   const content = (
     <div className={cn("group inline-flex items-center gap-3", className)}>
-      <div className="h-10 w-10 shrink-0 rounded-xl bg-gradient-to-br from-[#ED1C24] via-[#0054A6] to-[#00A651] p-[2px] shadow-md transition-transform group-hover:scale-105">
-        <div
-          className={cn(
-            "flex h-full w-full items-center justify-center rounded-[10px]",
-            dark ? "bg-[#0B132B]" : "bg-white"
-          )}
-        >
-          <Fuel className="h-5 w-5 text-[#ED1C24]" />
-        </div>
-      </div>
+      <Image
+        src="/images/logo-hd.svg"
+        alt="Logo BBMGO"
+        width={42}
+        height={42}
+        className="h-10 w-10 shrink-0 object-contain drop-shadow-sm transition-transform group-hover:scale-105"
+        priority
+      />
 
       <div className="leading-tight text-left">
         <div
