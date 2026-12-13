@@ -52,6 +52,25 @@ export function isWithinBandarLampung(lat: number, lng: number): boolean {
   return inside;
 }
 
+const NON_SPBU_PATTERN =
+  /eceran|pertamini|pom\s*(bensin\s*)?mini|kios\s*bensin|pertashop|\bakr\b/i;
+
+/**
+ * Memastikan entitas adalah SPBU resmi, bukan pom mini, pertamini, kios bensin, atau bensin eceran.
+ */
+export function isOfficialSpbuName(name: string | null | undefined): boolean {
+  if (!name) return false;
+  return !NON_SPBU_PATTERN.test(name);
+}
+
+export function isValidBandarLampungSpbu(spbu: {
+  name?: string | null;
+  latitude: number;
+  longitude: number;
+}): boolean {
+  return isOfficialSpbuName(spbu.name) && isWithinBandarLampung(spbu.latitude, spbu.longitude);
+}
+
 // Titik pusat wilayah Bandar Lampung untuk fallback rekomendasi tanpa GPS
 export const REGION_CENTERS: Record<string, [number, number]> = {
   "Tanjung Karang Pusat": [-5.421, 105.262],
@@ -117,7 +136,7 @@ export function computeRecommendations(
       (s) =>
         s.is_active &&
         s.operational_status !== "tutup_sementara" &&
-        isWithinBandarLampung(s.latitude, s.longitude)
+        isValidBandarLampungSpbu(s)
     )
     .map((s) => {
       const distance_km = haversineKm(originLat, originLng, s.latitude, s.longitude);

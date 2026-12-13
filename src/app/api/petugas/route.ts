@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSessionUser, hashPassword, logActivity } from "@/lib/auth";
-import { isWithinBandarLampung } from "@/lib/geo";
+import { isValidBandarLampungSpbu } from "@/lib/geo";
 import { getPetugasWithAssignments } from "@/lib/queries";
 import { getSupabaseAdmin } from "@/lib/supabase";
 import { adminCreateUserSchema } from "@/lib/validations";
@@ -67,12 +67,12 @@ export async function POST(req: NextRequest) {
   if (spbuIds.length > 0) {
     const { data: validSpbus } = await supabase
       .from("spbu")
-      .select("id, latitude, longitude, is_active")
+      .select("id, name, latitude, longitude, is_active")
       .in("id", spbuIds);
 
     const allowedIds = new Set(
       (validSpbus ?? [])
-        .filter((s) => s.is_active && isWithinBandarLampung(s.latitude, s.longitude))
+        .filter((s) => s.is_active && isValidBandarLampungSpbu(s))
         .map((s) => s.id)
     );
     const filteredSpbuIds = spbuIds.filter((id: number) => allowedIds.has(id));

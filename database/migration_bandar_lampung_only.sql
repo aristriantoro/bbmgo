@@ -57,25 +57,29 @@ END;
 $$;
 
 -- 2. Nonaktifkan (tanpa menghapus) seluruh SPBU yang berada di luar batas Kota Bandar Lampung
+--    atau yang merupakan pom mini / pertamini / kios bensin / bensin eceran / non-Pertamina
 UPDATE public.spbu
 SET
   is_active = FALSE,
   updated_at = NOW()
-WHERE NOT public.is_within_bandar_lampung(latitude, longitude);
+WHERE NOT public.is_within_bandar_lampung(latitude, longitude)
+   OR name ~* '(eceran|pertamini|pom\s*(bensin\s*)?mini|kios\s*bensin|pertashop|\bakr\b)';
 
--- 3. Pastikan SPBU di dalam batas Kota Bandar Lampung memiliki city & province konsisten
+-- 3. Pastikan SPBU resmi di dalam batas Kota Bandar Lampung aktif & terstandarisasi
 UPDATE public.spbu
 SET
   city = 'Bandar Lampung',
   province = 'Lampung',
+  is_active = TRUE,
   updated_at = NOW()
-WHERE public.is_within_bandar_lampung(latitude, longitude);
+WHERE public.is_within_bandar_lampung(latitude, longitude)
+  AND name !~* '(eceran|pertamini|pom\s*(bensin\s*)?mini|kios\s*bensin|pertashop|\bakr\b)';
 
--- 4. Bersihkan penugasan petugas untuk SPBU yang berada di luar Kota Bandar Lampung
+-- 4. Bersihkan penugasan petugas untuk SPBU yang nonaktif (luar wilayah / non-SPBU)
 DELETE FROM public.petugas_spbu_assignments
 WHERE spbu_id IN (
   SELECT id FROM public.spbu
-  WHERE NOT public.is_within_bandar_lampung(latitude, longitude)
+  WHERE is_active = FALSE
 );
 
 COMMIT;

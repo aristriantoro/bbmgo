@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isWithinBandarLampung } from "@/lib/geo";
+import { isOfficialSpbuName, isWithinBandarLampung } from "@/lib/geo";
 
 export const loginSchema = z.object({
   email: z.string().trim().email("Format email tidak valid"),
@@ -56,6 +56,10 @@ export const spbuSchema = z
       .enum(["operasional", "tutup_sementara", "belum_diketahui"])
       .default("belum_diketahui"),
     is_active: z.boolean().default(true),
+  })
+  .refine((data) => isOfficialSpbuName(data.name), {
+    message: "Hanya data SPBU resmi yang diperbolehkan (bukan pom mini atau eceran).",
+    path: ["name"],
   })
   .refine((data) => isWithinBandarLampung(data.latitude, data.longitude), {
     message: "Lokasi SPBU harus berada di wilayah Kota Bandar Lampung.",

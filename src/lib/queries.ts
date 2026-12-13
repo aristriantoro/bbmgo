@@ -1,4 +1,4 @@
-import { isWithinBandarLampung } from "@/lib/geo";
+import { isValidBandarLampungSpbu } from "@/lib/geo";
 import { getSupabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
 import type {
   ActivityLogRecord,
@@ -47,7 +47,7 @@ export async function getPublicStats(): Promise<PublicStats> {
 
   const supabase = getSupabaseAdmin();
   const [spbuRes, queueRes, fuelsRes, fuelTypesRes, reportsRes] = await Promise.all([
-    supabase.from("spbu").select("id, latitude, longitude, operator_verified").eq("is_active", true),
+    supabase.from("spbu").select("id, name, latitude, longitude, operator_verified").eq("is_active", true),
     supabase.from("queue_status").select("spbu_id, status, spbu!inner(is_active)").eq("spbu.is_active", true),
     supabase.from("spbu_fuels").select("spbu_id, fuel_type_id, status, spbu!inner(is_active)").eq("spbu.is_active", true),
     supabase.from("fuel_types").select("id, code"),
@@ -55,7 +55,7 @@ export async function getPublicStats(): Promise<PublicStats> {
   ]);
 
   const spbuList = (spbuRes.data ?? []).filter((s) =>
-    isWithinBandarLampung(s.latitude, s.longitude)
+    isValidBandarLampungSpbu(s)
   );
   const validSpbuIds = new Set(spbuList.map((s) => s.id));
   const totalSpbu = spbuList.length;
@@ -207,7 +207,7 @@ export async function getAllSpbusWithDetails(
   }
 
   let results: SpbuWithDetails[] = (spbuRes.data ?? [])
-    .filter((s) => isWithinBandarLampung(s.latitude, s.longitude))
+    .filter((s) => isValidBandarLampungSpbu(s))
     .map((s) => {
       const q = queueMap.get(s.id);
       return {
@@ -261,7 +261,7 @@ export async function getSpbuById(id: number): Promise<SpbuWithDetails | null> {
   ]);
 
   if (spbuRes.error || !spbuRes.data) return null;
-  if (!isWithinBandarLampung(spbuRes.data.latitude, spbuRes.data.longitude)) return null;
+  if (!isValidBandarLampungSpbu(spbuRes.data)) return null;
 
   const updaterIds = Array.from(
     new Set([
