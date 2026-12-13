@@ -204,7 +204,7 @@ export function PetugasDashboardClient({
           <div>
             <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-[#00A651]/20 px-3 py-1 text-xs font-bold text-emerald-300">
               <ShieldCheck className="h-3.5 w-3.5" />
-              Petugas Operasional SPBU
+              Petugas Operasional SPBU &bull; Kota Bandar Lampung
             </div>
             <h1 className="mt-2.5 font-display text-2xl font-extrabold text-white sm:text-3xl">
               Halo, {user.name}

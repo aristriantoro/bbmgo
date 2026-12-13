@@ -2,7 +2,12 @@
 
 import { useEffect, useRef } from "react";
 import type LType from "leaflet";
-import { DEFAULT_MAP_CENTER, DEFAULT_MAP_ZOOM } from "@/lib/geo";
+import {
+  BANDAR_LAMPUNG_BOUNDS,
+  BANDAR_LAMPUNG_POLYGON,
+  DEFAULT_MAP_CENTER,
+  DEFAULT_MAP_ZOOM,
+} from "@/lib/geo";
 import {
   formatDateTimeID,
   FUEL_STATUS_LABELS,
@@ -56,12 +61,24 @@ export function SpbuMap({
       const map = L.map(containerRef.current, {
         center: DEFAULT_MAP_CENTER,
         zoom: DEFAULT_MAP_ZOOM,
+        minZoom: 11,
+        maxBounds: BANDAR_LAMPUNG_BOUNDS,
+        maxBoundsViscosity: 0.9,
         scrollWheelZoom: true,
       });
 
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         attribution: "&copy; OpenStreetMap contributors",
         maxZoom: 19,
+      }).addTo(map);
+
+      L.polygon(BANDAR_LAMPUNG_POLYGON, {
+        color: "#0054A6",
+        weight: 1.5,
+        dashArray: "6 6",
+        fillColor: "#0054A6",
+        fillOpacity: 0.03,
+        interactive: false,
       }).addTo(map);
 
       layerGroupRef.current = L.layerGroup().addTo(map);

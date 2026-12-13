@@ -97,7 +97,7 @@ export default async function HomePage() {
                 <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 backdrop-blur-md">
                   <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-[#00A651]" />
                   <span className="text-xs font-bold uppercase tracking-wide text-emerald-300">
-                    Pantauan SPBU Bandar Lampung &amp; Indonesia
+                    Area Layanan: Kota Bandar Lampung, Lampung
                   </span>
                 </div>
 
@@ -247,7 +247,7 @@ export default async function HomePage() {
                     <h3 className="mt-1 font-display text-3xl font-extrabold text-white">
                       {stats.totalSpbu}
                     </h3>
-                    <p className="mt-1 text-xs text-slate-300">Titik lokasi nyata di Lampung</p>
+                    <p className="mt-1 text-xs text-slate-300">Titik lokasi di Kota Bandar Lampung</p>
                   </div>
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0054A6] text-white shadow-lg">
                     <MapPin className="h-6 w-6" />

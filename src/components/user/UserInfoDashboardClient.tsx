@@ -111,7 +111,7 @@ export function UserInfoDashboardClient({
         <div className="relative z-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-sky-300">
-              Portal Informasi SPBU Bandar Lampung
+              Area Layanan: Kota Bandar Lampung, Lampung
             </p>
             <h1 className="mt-1.5 font-display text-2xl font-extrabold text-white sm:text-3xl">
               Halo, {user.name}

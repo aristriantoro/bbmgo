@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { Edit2, Plus, Search, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
+import { isWithinBandarLampung, SERVICE_AREA_LABEL } from "@/lib/geo";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/input";
@@ -25,9 +26,9 @@ export function SpbuManagerClient({
 }) {
   const router = useRouter();
   const [search, setSearch] = useState("");
-  const [cityFilter, setCityFilter] = useState("all");
+  const [districtFilter, setDistrictFilter] = useState("all");
   const [verifiedFilter, setVerifiedFilter] = useState("all");
-  const [sortBy, setSortBy] = useState<"name" | "code" | "city">("name");
+  const [sortBy, setSortBy] = useState<"name" | "code" | "district">("name");
   const [page, setPage] = useState(1);
 
   const [editing, setEditing] = useState<SpbuWithDetails | null>(null);
@@ -42,15 +43,15 @@ export function SpbuManagerClient({
   const [province, setProvince] = useState("Lampung");
   const [city, setCity] = useState("Bandar Lampung");
   const [district, setDistrict] = useState("");
-  const [latitude, setLatitude] = useState(-5.4295);
-  const [longitude, setLongitude] = useState(105.261);
+  const [latitude, setLatitude] = useState(-5.420);
+  const [longitude, setLongitude] = useState(105.262);
   const [operatorName, setOperatorName] = useState("Pertamina");
   const [operatorVerified, setOperatorVerified] = useState(true);
   const [operationalStatus, setOperationalStatus] = useState("operasional");
   const [isActive, setIsActive] = useState(true);
 
-  const cities = useMemo(
-    () => Array.from(new Set(initialSpbus.map((s) => s.city))).sort(),
+  const districts = useMemo(
+    () => Array.from(new Set(initialSpbus.map((s) => s.district))).sort(),
     [initialSpbus]
   );
 
@@ -58,20 +59,21 @@ export function SpbuManagerClient({
     const q = search.trim().toLowerCase();
     return initialSpbus
       .filter((s) => {
-        if (cityFilter !== "all" && s.city !== cityFilter) return false;
+        if (districtFilter !== "all" && s.district !== districtFilter) return false;
         if (verifiedFilter === "verified" && !s.operator_verified) return false;
         if (verifiedFilter === "unverified" && s.operator_verified) return false;
         if (q) {
           return (
             s.name.toLowerCase().includes(q) ||
             s.code.toLowerCase().includes(q) ||
-            s.address.toLowerCase().includes(q)
+            s.address.toLowerCase().includes(q) ||
+            s.district.toLowerCase().includes(q)
           );
         }
         return true;
       })
       .sort((a, b) => a[sortBy].localeCompare(b[sortBy]));
-  }, [initialSpbus, search, cityFilter, verifiedFilter, sortBy]);
+  }, [initialSpbus, search, districtFilter, verifiedFilter, sortBy]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const paginated = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
@@ -112,14 +114,18 @@ export function SpbuManagerClient({
 
   async function handleSave(e: React.FormEvent) {
     e.preventDefault();
+    if (!isWithinBandarLampung(latitude, longitude)) {
+      toast.error("Lokasi SPBU harus berada di wilayah Kota Bandar Lampung.");
+      return;
+    }
     setSaving(true);
     try {
       const payload = {
         code,
         name,
         address,
-        province,
-        city,
+        province: "Lampung",
+        city: "Bandar Lampung",
         district,
         latitude,
         longitude,
@@ -175,9 +181,12 @@ export function SpbuManagerClient({
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#142B45]">Manajemen SPBU</h1>
+          <h1 className="font-display text-2xl font-extrabold text-[#0B132B]">
+            Manajemen SPBU Bandar Lampung
+          </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Kelola {initialSpbus.length} titik lokasi SPBU, verifikasi operator Pertamina, dan koordinat peta.
+            Kelola {initialSpbus.length} titik lokasi SPBU di Kota Bandar Lampung.{" "}
+            <span className="font-semibold text-[#0054A6]">{SERVICE_AREA_LABEL}</span>
           </p>
         </div>
         <Button onClick={openCreate}>
@@ -203,16 +212,16 @@ export function SpbuManagerClient({
             </div>
             <div className="md:col-span-3">
               <Select
-                value={cityFilter}
+                value={districtFilter}
                 onChange={(e) => {
-                  setCityFilter(e.target.value);
+                  setDistrictFilter(e.target.value);
                   setPage(1);
                 }}
               >
-                <option value="all">Semua Kota/Kab</option>
-                {cities.map((c) => (
-                  <option key={c} value={c}>
-                    {c}
+                <option value="all">Semua Kecamatan (Bandar Lampung)</option>
+                {districts.map((d) => (
+                  <option key={d} value={d}>
+                    {d}
                   </option>
                 ))}
               </Select>
@@ -233,11 +242,11 @@ export function SpbuManagerClient({
             <div className="md:col-span-2">
               <Select
                 value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as "name" | "code" | "city")}
+                onChange={(e) => setSortBy(e.target.value as "name" | "code" | "district")}
               >
                 <option value="name">Urut: Nama</option>
                 <option value="code">Urut: Kode</option>
-                <option value="city">Urut: Kota</option>
+                <option value="district">Urut: Kecamatan</option>
               </Select>
             </div>
           </div>
@@ -359,15 +368,20 @@ export function SpbuManagerClient({
               <div className="grid gap-4 sm:grid-cols-3">
                 <div>
                   <label className="mb-1 block text-xs font-bold text-slate-600">Provinsi</label>
-                  <Input value={province} onChange={(e) => setProvince(e.target.value)} required />
+                  <Input value={province} readOnly className="bg-slate-50 text-slate-500" />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-slate-600">Kota/Kabupaten</label>
-                  <Input value={city} onChange={(e) => setCity(e.target.value)} required />
+                  <label className="mb-1 block text-xs font-bold text-slate-600">Kota</label>
+                  <Input value={city} readOnly className="bg-slate-50 text-slate-500" />
                 </div>
                 <div>
                   <label className="mb-1 block text-xs font-bold text-slate-600">Kecamatan</label>
-                  <Input value={district} onChange={(e) => setDistrict(e.target.value)} required />
+                  <Input
+                    value={district}
+                    onChange={(e) => setDistrict(e.target.value)}
+                    placeholder="Contoh: Kedaton"
+                    required
+                  />
                 </div>
               </div>
 

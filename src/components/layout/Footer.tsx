@@ -61,8 +61,8 @@ export function Footer() {
               <li className="flex items-center gap-2">
                 <span className="h-2.5 w-2.5 rounded-full bg-[#ED1C24]" /> Solar / Biosolar
               </li>
-              <li className="flex items-center gap-2 pt-1 text-slate-400">
-                <MapPin className="h-4 w-4" /> Wilayah Lampung &amp; Indonesia
+              <li className="flex items-center gap-2 pt-1 text-emerald-300 font-semibold">
+                <MapPin className="h-4 w-4 shrink-0" /> Area Layanan: Kota Bandar Lampung, Lampung
               </li>
             </ul>
           </div>

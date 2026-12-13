@@ -1,7 +1,56 @@
 import type { RecommendedSpbu, SpbuWithDetails } from "@/types/database";
 
-export const DEFAULT_MAP_CENTER: [number, number] = [-5.4295, 105.261];
+export const SERVICE_AREA_LABEL = "Area Layanan: Kota Bandar Lampung, Lampung";
+
+export const DEFAULT_MAP_CENTER: [number, number] = [-5.420, 105.262];
 export const DEFAULT_MAP_ZOOM = 12;
+
+/**
+ * Batas administratif Kota Bandar Lampung (koordinat [lat, lng])
+ * mencakup 20 kecamatan dari Rajabasa/Tanjung Senang di utara hingga
+ * Teluk Betung Timur/Panjang di selatan, serta Kemiling di barat hingga Sukabumi di timur.
+ */
+export const BANDAR_LAMPUNG_POLYGON: [number, number][] = [
+  [-5.355, 105.215],
+  [-5.338, 105.245],
+  [-5.338, 105.285],
+  [-5.345, 105.325],
+  [-5.375, 105.338],
+  [-5.415, 105.345],
+  [-5.465, 105.348],
+  [-5.518, 105.335],
+  [-5.505, 105.318],
+  [-5.465, 105.285],
+  [-5.475, 105.255],
+  [-5.498, 105.218],
+  [-5.455, 105.195],
+  [-5.415, 105.178],
+  [-5.378, 105.182],
+];
+
+export const BANDAR_LAMPUNG_BOUNDS: [[number, number], [number, number]] = [
+  [-5.528, 105.168],
+  [-5.328, 105.358],
+];
+
+/**
+ * Memeriksa apakah koordinat (lat, lng) berada di dalam batas administratif Kota Bandar Lampung
+ * menggunakan algoritma ray-casting point-in-polygon.
+ */
+export function isWithinBandarLampung(lat: number, lng: number): boolean {
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return false;
+  let inside = false;
+  const poly = BANDAR_LAMPUNG_POLYGON;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [yi, xi] = poly[i];
+    const [yj, xj] = poly[j];
+    const intersect =
+      yi > lat !== yj > lat &&
+      lng < ((xj - xi) * (lat - yi)) / (yj - yi + 1e-12) + xi;
+    if (intersect) inside = !inside;
+  }
+  return inside;
+}
 
 // Titik pusat wilayah Bandar Lampung untuk fallback rekomendasi tanpa GPS
 export const REGION_CENTERS: Record<string, [number, number]> = {
@@ -64,7 +113,12 @@ export function computeRecommendations(
   limit = 6
 ): RecommendedSpbu[] {
   const withDistance = spbus
-    .filter((s) => s.is_active && s.operational_status !== "tutup_sementara")
+    .filter(
+      (s) =>
+        s.is_active &&
+        s.operational_status !== "tutup_sementara" &&
+        isWithinBandarLampung(s.latitude, s.longitude)
+    )
     .map((s) => {
       const distance_km = haversineKm(originLat, originLng, s.latitude, s.longitude);
       const targetFuel = s.fuels.find((f) => f.fuel_code === fuelCode);

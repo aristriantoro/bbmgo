@@ -78,6 +78,8 @@ export async function POST(req: NextRequest) {
       .from("spbu")
       .insert({
         ...parsed.data,
+        province: "Lampung",
+        city: "Bandar Lampung",
         source: "admin_manual",
         is_demo: false,
       })

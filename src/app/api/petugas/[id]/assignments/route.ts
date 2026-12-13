@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSessionUser, logActivity } from "@/lib/auth";
+import { isWithinBandarLampung } from "@/lib/geo";
 import { getSupabaseAdmin } from "@/lib/supabase";
 import { petugasAssignmentSchema } from "@/lib/validations";
 
@@ -42,6 +43,26 @@ export async function PUT(
   }
 
   const uniqueSpbuIds = Array.from(new Set(parsed.data.spbu_ids));
+
+  if (uniqueSpbuIds.length > 0) {
+    const { data: targetSpbus } = await supabase
+      .from("spbu")
+      .select("id, latitude, longitude, is_active")
+      .in("id", uniqueSpbuIds);
+
+    const allValid =
+      (targetSpbus ?? []).length === uniqueSpbuIds.length &&
+      (targetSpbus ?? []).every(
+        (s) => s.is_active && isWithinBandarLampung(s.latitude, s.longitude)
+      );
+
+    if (!allValid) {
+      return NextResponse.json(
+        { ok: false, error: "Hanya SPBU aktif di wilayah Kota Bandar Lampung yang dapat ditugaskan." },
+        { status: 400 }
+      );
+    }
+  }
 
   const { error: delErr } = await supabase
     .from("petugas_spbu_assignments")

@@ -51,6 +51,8 @@ export async function PATCH(
     .from("spbu")
     .update({
       ...parsed.data,
+      province: "Lampung",
+      city: "Bandar Lampung",
       is_demo: false,
     })
     .eq("id", spbuId)

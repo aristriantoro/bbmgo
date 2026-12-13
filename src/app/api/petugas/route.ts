@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSessionUser, hashPassword, logActivity } from "@/lib/auth";
+import { isWithinBandarLampung } from "@/lib/geo";
 import { getPetugasWithAssignments } from "@/lib/queries";
 import { getSupabaseAdmin } from "@/lib/supabase";
 import { adminCreateUserSchema } from "@/lib/validations";
@@ -64,13 +65,27 @@ export async function POST(req: NextRequest) {
     : [];
 
   if (spbuIds.length > 0) {
-    await supabase.from("petugas_spbu_assignments").insert(
-      spbuIds.map((spbuId: number) => ({
-        petugas_id: created.id,
-        spbu_id: spbuId,
-        assigned_by: admin.id,
-      }))
+    const { data: validSpbus } = await supabase
+      .from("spbu")
+      .select("id, latitude, longitude, is_active")
+      .in("id", spbuIds);
+
+    const allowedIds = new Set(
+      (validSpbus ?? [])
+        .filter((s) => s.is_active && isWithinBandarLampung(s.latitude, s.longitude))
+        .map((s) => s.id)
     );
+    const filteredSpbuIds = spbuIds.filter((id: number) => allowedIds.has(id));
+
+    if (filteredSpbuIds.length > 0) {
+      await supabase.from("petugas_spbu_assignments").insert(
+        filteredSpbuIds.map((spbuId: number) => ({
+          petugas_id: created.id,
+          spbu_id: spbuId,
+          assigned_by: admin.id,
+        }))
+      );
+    }
   }
 
   await logActivity({

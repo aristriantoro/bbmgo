@@ -12,7 +12,7 @@ import {
   Search,
 } from "lucide-react";
 import { toast } from "sonner";
-import { haversineKm } from "@/lib/geo";
+import { haversineKm, SERVICE_AREA_LABEL } from "@/lib/geo";
 import { useSpbuRealtime } from "@/hooks/useSpbuRealtime";
 import { formatDateTimeID } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -43,8 +43,7 @@ export function MapExplorerClient({
 }) {
   useSpbuRealtime(30000);
   const [search, setSearch] = useState("");
-  const [province, setProvince] = useState("all");
-  const [city, setCity] = useState("all");
+  const [districtFilter, setDistrictFilter] = useState("all");
   const [queueFilter, setQueueFilter] = useState("all");
   const [fuelFilter, setFuelFilter] = useState("all");
   const [verifiedOnly, setVerifiedOnly] = useState(false);
@@ -52,24 +51,15 @@ export function MapExplorerClient({
   const [userLoc, setUserLoc] = useState<[number, number] | null>(null);
   const [locating, setLocating] = useState(false);
 
-  const provinces = useMemo(
-    () => Array.from(new Set(initialSpbus.map((s) => s.province))).sort(),
+  const districts = useMemo(
+    () => Array.from(new Set(initialSpbus.map((s) => s.district))).sort(),
     [initialSpbus]
   );
-
-  const cities = useMemo(() => {
-    const base =
-      province === "all"
-        ? initialSpbus
-        : initialSpbus.filter((s) => s.province === province);
-    return Array.from(new Set(base.map((s) => s.city))).sort();
-  }, [initialSpbus, province]);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     let list = initialSpbus.filter((s) => {
-      if (province !== "all" && s.province !== province) return false;
-      if (city !== "all" && s.city !== city) return false;
+      if (districtFilter !== "all" && s.district !== districtFilter) return false;
       if (queueFilter !== "all" && s.queue_status !== queueFilter) return false;
       if (verifiedOnly && !s.operator_verified) return false;
       if (fuelFilter !== "all") {
@@ -85,8 +75,7 @@ export function MapExplorerClient({
           s.name.toLowerCase().includes(q) ||
           s.code.toLowerCase().includes(q) ||
           s.address.toLowerCase().includes(q) ||
-          s.district.toLowerCase().includes(q) ||
-          s.city.toLowerCase().includes(q);
+          s.district.toLowerCase().includes(q);
         if (!match) return false;
       }
       return true;
@@ -102,7 +91,7 @@ export function MapExplorerClient({
     }
 
     return list;
-  }, [initialSpbus, search, province, city, queueFilter, fuelFilter, verifiedOnly, userLoc]);
+  }, [initialSpbus, search, districtFilter, queueFilter, fuelFilter, verifiedOnly, userLoc]);
 
   function handleLocateMe() {
     if (!navigator.geolocation) {
@@ -131,15 +120,15 @@ export function MapExplorerClient({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
             <div>
-              <span className="text-xs font-extrabold uppercase tracking-wider text-sky-400">
-                Eksplorasi Geospasial
+              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-[#00A651]/20 px-3 py-1 text-xs font-bold text-emerald-300">
+                {SERVICE_AREA_LABEL}
               </span>
-              <h1 className="mt-1 font-display text-3xl font-extrabold sm:text-4xl">
-                Peta Lokasi SPBU
+              <h1 className="mt-2 font-display text-3xl font-extrabold sm:text-4xl">
+                Peta Lokasi SPBU Bandar Lampung
               </h1>
               <p className="mt-1 text-sm text-slate-300">
-                Jelajahi lokasi SPBU nyata dari database, pantau kondisi antrean, dan cek
-                ketersediaan BBM Pertamina.
+                Jelajahi lokasi SPBU Pertamina di Kota Bandar Lampung, pantau kondisi antrean, dan
+                cek ketersediaan BBM secara realtime.
               </p>
             </div>
             <button
@@ -155,43 +144,27 @@ export function MapExplorerClient({
 
           {/* Dark Filter Card */}
           <div className="mt-6 space-y-3 rounded-2xl border border-white/10 bg-[#131E3A]/90 p-4">
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-6">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
               <div className="relative lg:col-span-2">
                 <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                 <input
                   type="text"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Cari nama SPBU, kode, atau alamat..."
+                  placeholder="Cari nama SPBU, kode, atau alamat di Bandar Lampung..."
                   className="w-full rounded-xl border border-white/15 bg-[#0B132B] py-2.5 pl-10 pr-3.5 text-sm text-white placeholder-slate-400 outline-none focus:border-sky-400"
                 />
               </div>
 
               <select
-                value={province}
-                onChange={(e) => {
-                  setProvince(e.target.value);
-                  setCity("all");
-                }}
+                value={districtFilter}
+                onChange={(e) => setDistrictFilter(e.target.value)}
                 className="rounded-xl border border-white/15 bg-[#0B132B] px-3.5 py-2.5 text-sm text-white outline-none focus:border-sky-400"
               >
-                <option value="all">Semua Provinsi</option>
-                {provinces.map((p) => (
-                  <option key={p} value={p}>
-                    {p}
-                  </option>
-                ))}
-              </select>
-
-              <select
-                value={city}
-                onChange={(e) => setCity(e.target.value)}
-                className="rounded-xl border border-white/15 bg-[#0B132B] px-3.5 py-2.5 text-sm text-white outline-none focus:border-sky-400"
-              >
-                <option value="all">Semua Kota/Kab</option>
-                {cities.map((c) => (
-                  <option key={c} value={c}>
-                    {c}
+                <option value="all">Semua Kecamatan (Bandar Lampung)</option>
+                {districts.map((d) => (
+                  <option key={d} value={d}>
+                    {d}
                   </option>
                 ))}
               </select>

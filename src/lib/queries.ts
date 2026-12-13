@@ -1,3 +1,4 @@
+import { isWithinBandarLampung } from "@/lib/geo";
 import { getSupabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
 import type {
   ActivityLogRecord,
@@ -46,14 +47,17 @@ export async function getPublicStats(): Promise<PublicStats> {
 
   const supabase = getSupabaseAdmin();
   const [spbuRes, queueRes, fuelsRes, fuelTypesRes, reportsRes] = await Promise.all([
-    supabase.from("spbu").select("id, operator_verified").eq("is_active", true),
-    supabase.from("queue_status").select("status, spbu!inner(is_active)").eq("spbu.is_active", true),
-    supabase.from("spbu_fuels").select("fuel_type_id, status, spbu!inner(is_active)").eq("spbu.is_active", true),
+    supabase.from("spbu").select("id, latitude, longitude, operator_verified").eq("is_active", true),
+    supabase.from("queue_status").select("spbu_id, status, spbu!inner(is_active)").eq("spbu.is_active", true),
+    supabase.from("spbu_fuels").select("spbu_id, fuel_type_id, status, spbu!inner(is_active)").eq("spbu.is_active", true),
     supabase.from("fuel_types").select("id, code"),
     supabase.from("reports").select("id, status"),
   ]);
 
-  const spbuList = spbuRes.data ?? [];
+  const spbuList = (spbuRes.data ?? []).filter((s) =>
+    isWithinBandarLampung(s.latitude, s.longitude)
+  );
+  const validSpbuIds = new Set(spbuList.map((s) => s.id));
   const totalSpbu = spbuList.length;
   const verifiedPertaminaSpbu = spbuList.filter((s) => s.operator_verified).length;
   const unverifiedSpbu = totalSpbu - verifiedPertaminaSpbu;
@@ -65,6 +69,7 @@ export async function getPublicStats(): Promise<PublicStats> {
     belum_diketahui: 0,
   };
   for (const row of queueRes.data ?? []) {
+    if (!validSpbuIds.has(row.spbu_id)) continue;
     const st = row.status as QueueStatusType;
     if (st in queueCounts) queueCounts[st] += 1;
   }
@@ -80,6 +85,7 @@ export async function getPublicStats(): Promise<PublicStats> {
     solar: 0,
   };
   for (const row of fuelsRes.data ?? []) {
+    if (!validSpbuIds.has(row.spbu_id)) continue;
     if (row.status === "tersedia" || row.status === "terbatas") {
       const code = fuelIdToCode.get(row.fuel_type_id);
       if (code && code in fuelAvailableCounts) {
@@ -200,17 +206,19 @@ export async function getAllSpbusWithDetails(
     fuelsBySpbu.set(sf.spbu_id, list);
   }
 
-  let results: SpbuWithDetails[] = (spbuRes.data ?? []).map((s) => {
-    const q = queueMap.get(s.id);
-    return {
-      ...s,
-      queue_status: q?.status ?? "belum_diketahui",
-      queue_updated_at: q?.updated_at ?? null,
-      queue_updated_by: q?.updated_by ?? null,
-      queue_updated_by_name: q?.updated_by ? updaterMap.get(q.updated_by) ?? null : null,
-      fuels: (fuelsBySpbu.get(s.id) ?? []).sort((a, b) => a.fuel_type_id - b.fuel_type_id),
-    };
-  });
+  let results: SpbuWithDetails[] = (spbuRes.data ?? [])
+    .filter((s) => isWithinBandarLampung(s.latitude, s.longitude))
+    .map((s) => {
+      const q = queueMap.get(s.id);
+      return {
+        ...s,
+        queue_status: q?.status ?? "belum_diketahui",
+        queue_updated_at: q?.updated_at ?? null,
+        queue_updated_by: q?.updated_by ?? null,
+        queue_updated_by_name: q?.updated_by ? updaterMap.get(q.updated_by) ?? null : null,
+        fuels: (fuelsBySpbu.get(s.id) ?? []).sort((a, b) => a.fuel_type_id - b.fuel_type_id),
+      };
+    });
 
   if (filters.q) {
     const needle = filters.q.toLowerCase();
@@ -253,6 +261,7 @@ export async function getSpbuById(id: number): Promise<SpbuWithDetails | null> {
   ]);
 
   if (spbuRes.error || !spbuRes.data) return null;
+  if (!isWithinBandarLampung(spbuRes.data.latitude, spbuRes.data.longitude)) return null;
 
   const updaterIds = Array.from(
     new Set([
