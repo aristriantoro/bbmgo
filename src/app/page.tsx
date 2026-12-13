@@ -50,8 +50,7 @@ export default async function HomePage() {
       ron: "Pertamina • RON 90",
       badgeClass: "bg-[#00A651]",
       countColor: "text-emerald-400",
-      image:
-        "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=800&q=80",
+      image: "/images/spbu-antrean.jpg",
       desc: "Bahan bakar bensin harian yang hemat dan ramah untuk kendaraan bermotor roda dua maupun mobil penumpang.",
       availableCount: stats.fuelAvailableCounts.pertalite ?? 0,
     },
@@ -60,8 +59,7 @@ export default async function HomePage() {
       ron: "Pertamina • RON 92",
       badgeClass: "bg-[#0054A6]",
       countColor: "text-sky-400",
-      image:
-        "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=80",
+      image: "/images/spbu-dispenser.jpg",
       desc: "Bahan bakar bensin beroktan tinggi dengan aditif pembersih mesin untuk pembakaran sempurna dan performa optimal.",
       availableCount: stats.fuelAvailableCounts.pertamax ?? 0,
     },
@@ -70,8 +68,7 @@ export default async function HomePage() {
       ron: "Pertamina • CN 48 / Biosolar",
       badgeClass: "bg-[#ED1C24]",
       countColor: "text-red-400",
-      image:
-        "https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=800&q=80",
+      image: "/images/fuel-car.jpg",
       desc: "Bahan bakar diesel Pertamina yang tangguh untuk kendaraan niaga, transportasi logistik, dan mesin diesel.",
       availableCount: stats.fuelAvailableCounts.solar ?? 0,
     },
@@ -85,8 +82,8 @@ export default async function HomePage() {
         {/* HERO SECTION */}
         <section className="relative overflow-hidden bg-[#0B132B] text-white">
           <img
-            src="https://images.unsplash.com/photo-1527018601619-a508a2be00cd?auto=format&fit=crop&w=1600&q=80"
-            alt="SPBU Modern Malam Hari"
+            src="/images/spbu-hero.jpg"
+            alt="SPBU Pertamina Modern Malam Hari"
             className="absolute inset-0 h-full w-full scale-105 object-cover object-center opacity-35"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0B132B] via-[#0B132B]/90 to-[#0B132B]/65" />
@@ -337,7 +334,7 @@ export default async function HomePage() {
               <div className="group overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-soft transition-all hover:-translate-y-1.5">
                 <div className="relative h-44 overflow-hidden">
                   <img
-                    src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=80"
+                    src="/images/spbu-road.jpg"
                     alt="Cari Lokasi SPBU"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
@@ -360,7 +357,7 @@ export default async function HomePage() {
               <div className="group overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-soft transition-all hover:-translate-y-1.5">
                 <div className="relative h-44 overflow-hidden">
                   <img
-                    src="https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=800&q=80"
+                    src="/images/spbu-antrean.jpg"
                     alt="Pantau Antrean & BBM"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
@@ -383,7 +380,7 @@ export default async function HomePage() {
               <div className="group overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-soft transition-all hover:-translate-y-1.5">
                 <div className="relative h-44 overflow-hidden">
                   <img
-                    src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=800&q=80"
+                    src="/images/spbu-petugas.jpg"
                     alt="Navigasi Langsung"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
@@ -526,8 +523,8 @@ export default async function HomePage() {
               <div className="grid grid-cols-2 gap-4 lg:col-span-6">
                 <div className="group relative h-72 overflow-hidden rounded-3xl shadow-lg sm:h-80">
                   <img
-                    src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=700&q=80"
-                    alt="Pengisian Bahan Bakar SPBU"
+                    src="/images/spbu-petugas.jpg"
+                    alt="Petugas SPBU Melayani Pengisian BBM"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0B132B]/85 via-transparent to-transparent" />
@@ -542,8 +539,8 @@ export default async function HomePage() {
                 </div>
                 <div className="group relative mt-6 h-72 overflow-hidden rounded-3xl shadow-lg sm:h-80">
                   <img
-                    src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=700&q=80"
-                    alt="Kendaraan Pengendara"
+                    src="/images/spbu-dispenser.jpg"
+                    alt="Area Pompa Dispenser SPBU"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0B132B]/85 via-transparent to-transparent" />
@@ -626,8 +623,8 @@ export default async function HomePage() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="relative overflow-hidden rounded-[32px] shadow-2xl">
               <img
-                src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1600&q=80"
-                alt="Perjalanan Jalan Raya"
+                src="/images/spbu-road.jpg"
+                alt="Perjalanan Jalan Raya Menuju SPBU"
                 className="absolute inset-0 h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-r from-[#0B132B]/95 via-[#003B75]/90 to-[#0B132B]/85" />

@@ -100,7 +100,14 @@ export function UserInfoDashboardClient({
   return (
     <div className="space-y-6">
       {/* Greeting */}
-      <div className="topo-overlay relative overflow-hidden rounded-3xl bg-[#0B132B] p-6 text-white shadow-soft sm:p-8">
+      <div className="relative overflow-hidden rounded-3xl bg-[#0B132B] p-6 text-white shadow-soft sm:p-8">
+        <img
+          src="/images/spbu-hero.jpg"
+          alt="SPBU Pertamina Bandar Lampung"
+          className="absolute inset-0 h-full w-full object-cover object-center opacity-25"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B132B] via-[#0B132B]/90 to-[#0B132B]/75" />
+        <div className="topo-overlay absolute inset-0" />
         <div className="relative z-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-sky-300">

@@ -16,7 +16,7 @@ export default async function TentangPage() {
         {/* Hero Banner */}
         <div className="relative overflow-hidden bg-[#0B132B] py-16 text-white">
           <img
-            src="https://images.unsplash.com/photo-1527018601619-a508a2be00cd?auto=format&fit=crop&w=1600&q=80"
+            src="/images/spbu-hero.jpg"
             alt="Tentang BBMGO"
             className="absolute inset-0 h-full w-full object-cover opacity-30"
           />

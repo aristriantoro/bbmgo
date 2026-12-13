@@ -60,7 +60,7 @@ export default function LoginPage() {
         {/* Left Visual Panel */}
         <div className="relative flex flex-col justify-between overflow-hidden bg-[#0B132B] p-8 text-white sm:p-12 lg:col-span-6 lg:p-16">
           <img
-            src="https://images.unsplash.com/photo-1616401784845-180882ba9ba8?auto=format&fit=crop&w=1200&q=80"
+            src="/images/spbu-hero.jpg"
             alt="SPBU BBMGO"
             className="absolute inset-0 h-full w-full object-cover opacity-30"
           />

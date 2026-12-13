@@ -74,17 +74,27 @@ export default async function SpbuDetailPage({
         </div>
 
         {/* Header Card */}
-        <Card className="mb-6">
+        <Card className="mb-6 overflow-hidden">
+          <div className="relative h-44 w-full sm:h-52">
+            <img
+              src="/images/spbu-dispenser.jpg"
+              alt={`Area pengisian BBM ${spbu.name}`}
+              className="h-full w-full object-cover object-center"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0B132B]/90 via-[#0B132B]/35 to-transparent" />
+            <div className="absolute bottom-4 left-6 right-6 flex flex-wrap items-center justify-between gap-2 text-white">
+              <div className="flex flex-wrap items-center gap-2">
+                <OperatorBadge verified={spbu.operator_verified} />
+                <OperationalBadge status={spbu.operational_status} />
+                <QueueBadge status={spbu.queue_status} />
+                <FreshnessBadge updatedAt={spbu.queue_updated_at} />
+              </div>
+            </div>
+          </div>
           <CardContent className="p-6">
             <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-start">
               <div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <OperatorBadge verified={spbu.operator_verified} />
-                  <OperationalBadge status={spbu.operational_status} />
-                  <QueueBadge status={spbu.queue_status} />
-                  <FreshnessBadge updatedAt={spbu.queue_updated_at} />
-                </div>
-                <h1 className="mt-3 text-2xl font-extrabold text-[#142B45] sm:text-3xl">
+                <h1 className="font-display text-2xl font-extrabold text-[#0B132B] sm:text-3xl">
                   {spbu.name}
                 </h1>
                 <p className="mt-1 text-sm font-medium text-slate-500">

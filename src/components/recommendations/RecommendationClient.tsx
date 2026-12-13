@@ -23,9 +23,9 @@ import {
 import type { RecommendedSpbu } from "@/types/database";
 
 const CARD_PHOTOS = [
-  "https://images.unsplash.com/photo-1616401784845-180882ba9ba8?auto=format&fit=crop&w=800&q=80",
-  "https://images.unsplash.com/photo-1527018601619-a508a2be00cd?auto=format&fit=crop&w=800&q=80",
-  "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=800&q=80",
+  "/images/spbu-hero.jpg",
+  "/images/fuel-car.jpg",
+  "/images/spbu-antrean.jpg",
 ];
 
 export function RecommendationClient() {
@@ -92,7 +92,7 @@ export function RecommendationClient() {
       {/* Dark Header Banner with Floating Filter Card */}
       <div className="relative overflow-hidden bg-[#0B132B] py-12 text-white">
         <img
-          src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=80"
+          src="/images/spbu-road.jpg"
           alt="Rekomendasi SPBU"
           className="absolute inset-0 h-full w-full object-cover opacity-25"
         />
