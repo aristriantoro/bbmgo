@@ -1,0 +1,41 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 33% 98%;
+    --foreground: 212 55% 17%;
+    --border: 214 25% 89%;
+    --input: 214 25% 89%;
+    --ring: 209 100% 31%;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #F5F7FA;
+    color: #142B45;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+/* Pertamina tri-color subtle accent bar */
+.pertamina-stripe {
+  background: linear-gradient(90deg, #E31E24 0%, #E31E24 33.3%, #00529C 33.3%, #00529C 66.6%, #00A859 66.6%, #00A859 100%);
+}
+
+/* Leaflet map container tweaks */
+.leaflet-container {
+  font-family: inherit;
+  z-index: 1;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 14px;
+  box-shadow: 0 10px 30px -5px rgba(20, 43, 69, 0.16);
+}

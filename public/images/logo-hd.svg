@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <!-- Red Map Pin -->
+  <path
+    d="M64 12C40.804 12 22 30.804 22 54C22 77.5 46.5 96.8 60.6 106.4C62.65 107.8 65.35 107.8 67.4 106.4C81.5 96.8 106 77.5 106 54C106 30.804 87.196 12 64 12Z"
+    fill="#E31E24"
+  />
+  <!-- White Fuel Dispenser Body -->
+  <rect x="44" y="34" width="28" height="39" rx="5" fill="#FFFFFF" />
+  <!-- Blue Dispenser Screen -->
+  <rect x="49.5" y="40" width="17" height="11.5" rx="2" fill="#00529C" />
+  <!-- White Fuel Hose & Nozzle -->
+  <path
+    d="M72 44.5L80.5 50.5C82 51.6 82.8 53.3 82.8 55.1V67C82.8 70.3 80.1 73 76.8 73C73.5 73 70.8 70.3 70.8 67V62"
+    stroke="#FFFFFF"
+    stroke-width="5.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Three Green Road Dashes -->
+  <rect x="20" y="109" width="24" height="7" rx="3.5" fill="#00A859" />
+  <rect x="52" y="109" width="24" height="7" rx="3.5" fill="#00A859" />
+  <rect x="84" y="109" width="24" height="7" rx="3.5" fill="#00A859" />
+</svg>

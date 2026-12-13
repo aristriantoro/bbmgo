@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" fill="none">
+  <rect width="360" height="260" rx="20" fill="#F5F7FA"/>
+  <circle cx="180" cy="126" r="82" fill="#E8F0F8"/>
+  <!-- Clipboard -->
+  <rect x="122" y="54" width="116" height="148" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2.5"/>
+  <rect x="152" y="42" width="56" height="22" rx="8" fill="#00529C"/>
+  <circle cx="180" cy="53" r="4" fill="#FFFFFF"/>
+  <!-- Lines -->
+  <rect x="142" y="88" width="76" height="10" rx="5" fill="#E2E8F0"/>
+  <rect x="142" y="112" width="60" height="10" rx="5" fill="#E2E8F0"/>
+  <rect x="142" y="136" width="68" height="10" rx="5" fill="#E2E8F0"/>
+  <!-- Map Pin Badge -->
+  <g transform="translate(206, 138)">
+    <circle cx="28" cy="28" r="28" fill="#E31E24"/>
+    <path d="M28 14C21.925 14 17 18.925 17 25C17 33.25 28 43 28 43C28 43 39 33.25 39 25C39 18.925 34.075 14 28 14ZM28 29C25.791 29 24 27.209 24 25C24 22.791 25.791 21 28 21C30.209 21 32 22.791 32 25C32 27.209 30.209 29 28 29Z" fill="#FFFFFF"/>
+  </g>
+  <!-- Check accent -->
+  <circle cx="122" cy="182" r="18" fill="#00A859"/>
+  <path d="M114 182L120 188L131 176" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
